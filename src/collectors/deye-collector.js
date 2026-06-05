@@ -10,9 +10,9 @@ export async function collect() {
   try {
     const raw = await getRealtimeData([DEVICE_ID]);
 
-    const data = normalizeRealtime(raw);
+    const data = normalizeRealtime(raw, process.env.MQTT_TOPIC);
 
-    publish("mini-dc/zonea/energy", data);
+    publish(process.env.MQTT_TOPIC, data);
 
     console.log(data);
   } catch (err) {

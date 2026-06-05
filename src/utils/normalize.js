@@ -1,6 +1,7 @@
 import moment from "moment";
-export function normalizeRealtime(data) {
+export function normalizeRealtime(data,mqtttopics=null) {
   return {
+    zone: mqtttopics ? mqtttopics.split("/")[1] : "zonea",
     record_type: "realtime",
     collector_ts: moment().unix(),
     source_ts: data.lastUpdateTime,
